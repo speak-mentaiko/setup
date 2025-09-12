@@ -28,6 +28,9 @@ corepack enable pnpm
 
 
 # Bun
+if ! command -v unzip &>/dev/null; then
+  sudo -S apt install -y unzip
+fi
 curl -fsSL https://bun.sh/install | bash
 
 if ! grep -q '.bun/bin' ~/.bashrc; then
@@ -41,6 +44,7 @@ if [ ! -d "$HOME/.rbenv" ]; then
   git clone https://github.com/rbenv/rbenv.git ~/.rbenv
   git clone https://github.com/rbenv/ruby-build.git ~/.rbenv/plugins/ruby-build
 fi
+
 if ! grep -q 'rbenv init' ~/.bashrc; then
   echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bashrc
   echo 'eval "$(rbenv init - bash)"' >> ~/.bashrc
@@ -51,7 +55,6 @@ eval "$(rbenv init - bash)"
 latest_ruby=$(rbenv install -l | grep -v - | tail -1)
 rbenv install -s "$latest_ruby"
 rbenv global "$latest_ruby"
-
 
 
 # bashrc

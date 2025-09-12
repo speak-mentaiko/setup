@@ -16,7 +16,7 @@ if ! git config --global user.name >/dev/null; then
   read -p "Git ユーザー名: " git_name
   git config --global user.name "$git_name"
 fi
-if ! git config --global user.gmail >/dev/null; then
+if ! git config --global user.email >/dev/null; then
   read -p "Git メールアドレス: " git_email
   git config --global user.email "$git_email"
 fi
@@ -29,17 +29,18 @@ if ! command -v gpg &>/dev/null; then
   sudo apt update && sudo apt install -y gnupg
 fi
 
+GIT_NAME=$(git config --global user.name)
 GIT_EMAIL=$(git config --global user.email)
 
 if ! gpg --list-secret-keys --keyid-format=long "$GIT_EMAIL" >/dev/null 2>&1; then
   gpg --batch --gen-key <<EOF
-Key-Type: default
+%no-protection
+Key-Type: RSA
 Key-Length: 4096
-Subkey-Type: default
-Name-Real: $(git config --global user.name)
+Subkey-Type: RSA
+Name-Real: $GIT_NAME
 Name-Email: $GIT_EMAIL
 Expire-Date: 0
-%no-protection
 %commit
 EOF
 fi
