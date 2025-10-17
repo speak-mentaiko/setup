@@ -23,7 +23,3 @@
 - rbenv
 
   - ruby
-
-- pyenv(そのうち対応)
-
-  - python

@@ -24,6 +24,7 @@ fi
 git config --global init.defaultBranch main
 git config --global core.autocrlf input
 
+
 # GPG
 if ! command -v gpg &>/dev/null; then
   sudo apt update && sudo apt install -y gnupg
@@ -50,12 +51,14 @@ KEY_ID=$(gpg --list-secret-keys --keyid-format=long "$GIT_EMAIL" | grep 'sec' | 
 git config --global user.signingkey "$KEY_ID"
 git config --global commit.gpgsign true
 
+
 # SSH
 SSH_KEY="$HOME/.ssh/id_ed25519"
 mkdir -p ~/.ssh
 ssh-keygen -t ed25519 -C "$GIT_EMAIL" -f "$SSH_KEY" -N ""
 eval "$(ssh-agent -s)"
 ssh-add "$SSH_KEY"
+
 
 
 echo "=== GitHubに登録する公開鍵 GPG ==="
