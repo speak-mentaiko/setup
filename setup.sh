@@ -52,6 +52,9 @@ fi
 export PATH="$HOME/.rbenv/bin:$PATH"
 eval "$(rbenv init - bash)"
 
+sudo apt update
+sudo apt install -y build-essential zlib1g-dev libffi-dev libyaml-dev
+
 latest_ruby=$(rbenv install -l | grep -v - | tail -1)
 rbenv install -s "$latest_ruby"
 rbenv global "$latest_ruby"
